@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+:root { --ink: #11223a; --surface: #f5f8fc; --accent: #1677ff; }
+body { background: var(--surface); color: var(--ink); font-family: Arial, sans-serif; }

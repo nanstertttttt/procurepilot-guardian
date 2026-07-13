@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guardian Decision Receipt",
+  "type": "object",
+  "required": ["procurement_request_id", "final_decision", "evidence_hashes", "created_at"],
+  "properties": {
+    "procurement_request_id": { "type": "string", "format": "uuid" },
+    "final_decision": { "enum": ["APPROVE", "REJECT", "HOLD"] },
+    "evidence_hashes": { "type": "array", "items": { "type": "string" } },
+    "policy_codes": { "type": "array", "items": { "type": "string" } },
+    "arc_transaction_hash": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

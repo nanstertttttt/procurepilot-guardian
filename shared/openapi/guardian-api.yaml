@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: ProcurePilot Guardian API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      responses:
+        '200': { description: Service health }
+  /api/v1/procurements:
+    post:
+      summary: Create a procurement request
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProcurementCreate' } } }
+      responses: { '201': { description: Created }, '401': { description: Unauthenticated } }
+    get:
+      summary: List procurement requests
+      responses: { '200': { description: Request list } }
+  /api/v1/procurements/{procurementId}:
+    get:
+      summary: Read a procurement request
+      parameters: [{ $ref: '#/components/parameters/ProcurementId' }]
+      responses: { '200': { description: Procurement request }, '404': { description: Not found } }
+  /api/v1/procurements/{procurementId}/receipt:
+    get:
+      summary: Read the immutable decision receipt
+      parameters: [{ $ref: '#/components/parameters/ProcurementId' }]
+      responses: { '200': { description: Decision receipt }, '404': { description: Not found } }
+  /api/v1/wallets:
+    get:
+      summary: List organization wallets
+      responses: { '200': { description: Wallet list } }
+  /api/v1/payments:
+    get:
+      summary: List organization payments
+      responses: { '200': { description: Payment list } }
+components:
+  parameters:
+    ProcurementId:
+      name: procurementId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  schemas:
+    ProcurementCreate:
+      type: object
+      required: [title, specification, budget_usdc, delivery_deadline]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 200 }
+        specification: { type: string, minLength: 3, maxLength: 10000 }
+        budget_usdc: { type: string, format: decimal }
+        delivery_deadline: { type: string, format: date-time }
